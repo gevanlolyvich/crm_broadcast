@@ -1,0 +1,10 @@
+.show-modal{
+    cursor: pointer;
+    color: #4e73df;
+    
+    transition: color 0.3s;
+    &:hover{
+        text-decoration: underline; 
+        color:blue;
+    }
+}
