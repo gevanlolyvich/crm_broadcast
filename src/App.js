@@ -137,6 +137,8 @@ import ProductKnowledgeList from "./pages/productKnowledge/ProductKnowledgeList"
 import AddProductKnowledge from "./pages/productKnowledge/AddProductKnowledge";
 import DetailProductKnowledge from "./pages/productKnowledge/DetailProductKnowledge";
 
+//Email Broadcast
+import EmailBroadcasts from "./pages/emailBroadcasts/EmailBroadcast";
 //Sales Activity Manage
 import SalesActivityManageList from "./pages/salesActivityMain/manage/SalesActivityManageList";
 import DetailSalesActivityManage from "./pages/salesActivityMain/manage/DetailSalesActivityManage";
@@ -869,6 +871,15 @@ const Content = () => {
           element={
             <ProtectedRoute name="View Rejected Broadcast" feature={feature}>
               <RejectedBroadcastMessageList feature={feature} />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="email-broadcast"
+          element={
+            <ProtectedRoute name="create broadcast" feature={feature}>
+              <EmailBroadcasts />
             </ProtectedRoute>
           }
         />

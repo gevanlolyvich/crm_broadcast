@@ -232,6 +232,46 @@ const Sidebar = ({
             </li>
           )}
 
+
+        {(checkFeature("view message template") ||
+          checkFeature("view broadcast") ||
+          checkFeature("View Scheduled Broadcast") ||
+          checkFeature("View Waiting Approval Broadcast") ||
+          checkFeature("View Sent Broadcast") ||
+          checkFeature("View Rejected Broadcast")) && (
+            <li className="nav-item my-1">
+              <a
+                className="nav-link-sidebar nav-link collapsed"
+                href="/#"
+                data-toggle="collapse"
+                data-target="#collapseBroadcastMail"
+                aria-expanded="true"
+                aria-controls="collapseBroadcastMail"
+              >
+                <i className="fas fa-envelope mr-2"></i>
+                <span>Email Broadcast</span>
+              </a>
+              <div
+                id="collapseBroadcastMail"
+                className="collapse-sidebar collapse"
+                aria-labelledby="headingTwo"
+                data-parent="#accordionSidebar"
+              >
+                <div className="bg-white py-2 collapse-inner rounded">
+
+                  {checkFeature("view broadcast") && (
+                    <NavLink
+                      className="collapse-item"
+                      to="email-broadcast"
+                    >
+                      Email Broadcast
+                    </NavLink>
+                  )}
+                </div>
+              </div>
+            </li>
+          )}
+
         {/* {(checkFeature("View Instagram Post") ||
           checkFeature("View Scheduled Instagram Post") ||
           checkFeature("View Waiting Approval Instagram Post") ||
