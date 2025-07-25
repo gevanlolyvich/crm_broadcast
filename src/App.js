@@ -198,6 +198,7 @@ import ConversationTimeSetup from "./pages/chatbot/chat-request/ConversationTime
 import io from "socket.io-client";
 import axios from "axios";
 import DetailSalesTask from "./pages/salesForecast/salesTask/DetailSalesTask";
+import EmailBroadcastsSentStatus from "./pages/emailBroadcasts/EmailBroadcastSentStatus";
 // import { createContext } from "react";
 
 function App() {
@@ -876,10 +877,19 @@ const Content = () => {
         />
 
         <Route
-          path="email-broadcast"
+          path="email-broadcast/create"
           element={
             <ProtectedRoute name="create broadcast" feature={feature}>
               <EmailBroadcasts />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="email-broadcast/sended"
+          element={
+            <ProtectedRoute name="View Sent Broadcast" feature={feature}>
+              <EmailBroadcastsSentStatus />
             </ProtectedRoute>
           }
         />

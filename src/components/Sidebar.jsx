@@ -262,9 +262,20 @@ const Sidebar = ({
                   {checkFeature("view broadcast") && (
                     <NavLink
                       className="collapse-item"
-                      to="email-broadcast"
+                      to="email-broadcast/create"
                     >
-                      Email Broadcast
+                      Create Email Broadcast
+                    </NavLink>
+                  )}
+                </div>
+                <div className="bg-white py-2 collapse-inner rounded">
+
+                  {checkFeature("View Sent Broadcast") && (
+                    <NavLink
+                      className="collapse-item"
+                      to="email-broadcast/sended"
+                    >
+                      View Sended Email Broadcast Statur
                     </NavLink>
                   )}
                 </div>
