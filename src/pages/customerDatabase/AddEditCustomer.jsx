@@ -11,6 +11,8 @@ const AddEditCustomer = (props) => {
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
+  const [jabatan, setJabatan] = useState("");
+  const [media, setMedia] = useState("");
   const [address, setAddress] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [email, setEmail] = useState("");
@@ -232,6 +234,8 @@ const AddEditCustomer = (props) => {
         setAddress(response.data.content.address);
         setPhoneNumber(response.data.content.phone_number);
         setEmail(response.data.content.email);
+        setJabatan(response.data.content.jabatan);
+        setMedia(response.data.content.media);
         setSegmentation(response.data.content.uuid_segmentation);
         setHotel(response.data.content.uuid_hotel);
         setPlatform(response.data.content.uuid_platform);
@@ -257,6 +261,8 @@ const AddEditCustomer = (props) => {
       address: address,
       phone_number: phoneNumber,
       email: email,
+      jabatan: jabatan,
+      media: media,
       uuid_segmentation: segmentation,
       uuid_hotel: hotel,
       uuid_platform: platform,
@@ -405,6 +411,44 @@ const AddEditCustomer = (props) => {
         </div>
         <div className="mb-3 row">
           <label
+            htmlFor="inputJabatan"
+            className="col-xl-2 col-lg-3 col-md-3 col-sm-12 col-form-label"
+          >
+            Jabatan
+          </label>
+          <div className="col-xl-8 col-lg-8 col-md-9 col-sm-12">
+            <input
+              type="text"
+              name="jabatan"
+              className="form-control"
+              id="inputJabatan"
+              value={jabatan}
+              onChange={(e) => setJabatan(e.target.value)}
+              disabled={customerId && !hasFeatureEdit}
+            />
+          </div>
+        </div>
+        <div className="mb-3 row">
+          <label
+            htmlFor="inputMedia"
+            className="col-xl-2 col-lg-3 col-md-3 col-sm-12 col-form-label"
+          >
+            Media / Agent
+          </label>
+          <div className="col-xl-8 col-lg-8 col-md-9 col-sm-12">
+            <input
+              type="text"
+              name="media"
+              className="form-control"
+              id="inputMedia"
+              value={media}
+              onChange={(e) => setMedia(e.target.value)}
+              disabled={customerId && !hasFeatureEdit}
+            />
+          </div>
+        </div>
+        <div className="mb-3 row">
+          <label
             htmlFor="inputHotel"
             className="col-xl-2 col-lg-3 col-md-3 col-sm-12 col-form-label"
           >
@@ -504,27 +548,27 @@ const AddEditCustomer = (props) => {
             </button>
             {((customerId && hasFeatureEdit) ||
               (!customerId && hasFeatureAdd)) && (
-              <button
-                className="btn btn-primary btn-blue"
-                type="submit"
-                disabled={
-                  phoneNumber
-                    ? isValidPhoneNumber(phoneNumber)
-                      ? undefined
+                <button
+                  className="btn btn-primary btn-blue"
+                  type="submit"
+                  disabled={
+                    phoneNumber
+                      ? isValidPhoneNumber(phoneNumber)
+                        ? undefined
+                        : "disabled"
                       : "disabled"
-                    : "disabled"
-                }
-              >
-                <i
-                  className={
-                    "fa " +
-                    (customerId ? "fa-edit" : "fa-plus-square") +
-                    " mr-2"
                   }
-                ></i>
-                {customerId ? "Edit" : "Add"}
-              </button>
-            )}
+                >
+                  <i
+                    className={
+                      "fa " +
+                      (customerId ? "fa-edit" : "fa-plus-square") +
+                      " mr-2"
+                    }
+                  ></i>
+                  {customerId ? "Edit" : "Add"}
+                </button>
+              )}
           </div>
         </div>
       </form>

@@ -1,41 +1,41 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import axios from "axios";
-import Swal from "sweetalert2";
-import CreatableSelect from "react-select/creatable";
-import moment from "moment";
-import Select from "react-select";
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import Swal from 'sweetalert2';
+import CreatableSelect from 'react-select/creatable';
+import moment from 'moment';
+import Select from 'react-select';
 
 const AddBroadcast = () => {
   const navigate = useNavigate();
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem('token');
 
   const [varNum, setVarNum] = useState(0);
   const [exampleMessage, setExampleMessage] = useState([]);
-  const [exampleHeader, setExampleHeader] = useState("");
-  const [headerType, setHeaderType] = useState("");
+  const [exampleHeader, setExampleHeader] = useState('');
+  const [headerType, setHeaderType] = useState('');
 
   const [hotelList, setHotelList] = useState([]);
   const [templateList, setTemplateList] = useState([]);
   const [invalidDate, setInvalidDate] = useState(false);
   const [targetList, setTargetList] = useState([]);
   const [filteredTarget, setFilteredTarget] = useState([]);
-  const [search, setSearch] = useState("");
-  const [targetType, setTargetType] = useState("Karyawan");
-  const [finalMessage, setFinalMessage] = useState("");
+  const [search, setSearch] = useState('');
+  const [targetType, setTargetType] = useState('Karyawan');
+  const [finalMessage, setFinalMessage] = useState('');
 
   const pageSizeOptions = [10, 20, 30, 40, 50];
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(pageSizeOptions[0]);
 
-  const [template, setTemplate] = useState("");
+  const [template, setTemplate] = useState('');
   const [sendAt, setSendAt] = useState(null);
   const [messageParams, setMessageParams] = useState([]);
-  const [headerText, setHeaderText] = useState("");
+  const [headerText, setHeaderText] = useState('');
   const [headerFile, setHeaderFile] = useState(null);
   const [hotel, setHotel] = useState(null);
   const [hotelTarget, setHotelTarget] = useState(null);
-  const [description, setDescription] = useState("");
+  const [description, setDescription] = useState('');
   const [targetEmployee, setTargetEmployee] = useState([]);
   const [targetCustomer, setTargetCustomer] = useState([]);
 
@@ -45,7 +45,7 @@ const AddBroadcast = () => {
   const [segmentList, setSegmentList] = useState([]);
   const [segment, setSegment] = useState(null);
 
-  const [selectedDateTime, setSelectedDateTime] = useState("");
+  const [selectedDateTime, setSelectedDateTime] = useState('');
 
   useEffect(() => {
     if (selectedDateTime) {
@@ -66,7 +66,7 @@ const AddBroadcast = () => {
     const newSelectedDateTime = new Date(e.target.value);
     setSelectedDateTime(newSelectedDateTime);
     const formattedDate = moment(newSelectedDateTime).format(
-      "YYYY-MM-DD HH:mm:ss"
+      'YYYY-MM-DD HH:mm:ss',
     );
     setSendAt(formattedDate);
   };
@@ -84,20 +84,20 @@ const AddBroadcast = () => {
     setTargetList([]);
     setTargetType(e.target.value);
     getTarget(e.target.value);
-    setSearch("");
+    setSearch('');
     setSegment(null);
   };
 
   const getTarget = async (target) => {
     try {
       await axios
-        .get(target === "Customer" ? endpointCust : endpointEmployee, {
+        .get(target === 'Customer' ? endpointCust : endpointEmployee, {
           headers: {
             Authorization: token,
           },
           params: {
-            hasPhoneNumber: "true"
-          }
+            hasPhoneNumber: 'true',
+          },
         })
         .then((response) => {
           //console.log(response.data.content)
@@ -108,7 +108,7 @@ const AddBroadcast = () => {
               phone_number: data.phone_number,
             };
 
-            if (target === "Karyawan") {
+            if (target === 'Karyawan') {
               obj.hotel = data.hotel;
               obj.department = data.department;
             } else {
@@ -123,7 +123,7 @@ const AddBroadcast = () => {
         });
     } catch (error) {
       console.log(error.response.data.message);
-      navigate("/404", { replace: true });
+      navigate('/404', { replace: true });
     }
   };
 
@@ -138,17 +138,17 @@ const AddBroadcast = () => {
         .then((response) => {
           const data = response.data.content;
           const options = data
-            .filter((tmp) => tmp.meta_status === "APPROVED")
+            .filter((tmp) => tmp.meta_status === 'APPROVED')
             .map(function (tmp) {
               return {
                 value: tmp.uuid,
-                label: tmp.name.replace(/_/g, " "),
+                label: tmp.name.replace(/_/g, ' '),
                 message:
-                  typeof tmp.message === "object"
+                  typeof tmp.message === 'object'
                     ? tmp.message
                     : JSON.parse(tmp.message),
                 header:
-                  typeof tmp.header === "object"
+                  typeof tmp.header === 'object'
                     ? tmp.header
                     : JSON.parse(tmp.header),
               };
@@ -157,7 +157,7 @@ const AddBroadcast = () => {
         });
     } catch (error) {
       console.log(error.response.data.message);
-      navigate("/404", { replace: true });
+      navigate('/404', { replace: true });
     }
   };
 
@@ -167,49 +167,49 @@ const AddBroadcast = () => {
       setVarNum(
         selectedOption.message.variable_num
           ? selectedOption.message.variable_num
-          : 0
+          : 0,
       );
       setFinalMessage(
-        selectedOption.message.text ? selectedOption.message.text : ""
+        selectedOption.message.text ? selectedOption.message.text : '',
       );
       setExampleMessage(
-        selectedOption.message.example ? selectedOption.message.example : ""
+        selectedOption.message.example ? selectedOption.message.example : '',
       );
       if (selectedOption.header !== null) {
         setHeaderType(selectedOption.header.type);
         setExampleHeader(selectedOption.header.example);
       } else {
-        setHeaderType("");
-        setExampleHeader("");
+        setHeaderType('');
+        setExampleHeader('');
       }
-      setSendAt("");
+      setSendAt('');
       setMessageParams([]);
-      setHeaderText("");
+      setHeaderText('');
       setHeaderFile(null);
       if (fileInputRef.current) {
-        fileInputRef.current.value = "";
+        fileInputRef.current.value = '';
       }
       setHotel(null);
-      setDescription("");
+      setDescription('');
       setTargetEmployee([]);
       setTargetCustomer([]);
     } else {
-      setTemplate("");
+      setTemplate('');
       setVarNum(0);
       setExampleMessage([]);
-      setHeaderType("");
-      setExampleHeader("");
-      setHeaderType("");
-      setExampleHeader("");
-      setSendAt("");
+      setHeaderType('');
+      setExampleHeader('');
+      setHeaderType('');
+      setExampleHeader('');
+      setSendAt('');
       setMessageParams([]);
-      setHeaderText("");
+      setHeaderText('');
       setHeaderFile(null);
       if (fileInputRef.current) {
-        fileInputRef.current.value = "";
+        fileInputRef.current.value = '';
       }
       setHotel(null);
-      setDescription("");
+      setDescription('');
       setTargetEmployee([]);
       setTargetCustomer([]);
     }
@@ -225,36 +225,36 @@ const AddBroadcast = () => {
   //create template
   const createTemplate = useCallback(
     (inputValue) => {
-      window.open("/whatsapp-broadcast-template/create", "_blank").focus();
+      window.open('/whatsapp-broadcast-template/create', '_blank').focus();
     },
-    [templateList]
+    [templateList],
   );
 
   const loadFile = async (event, headerType) => {
     if (event.target.files[0] != null) {
       const fileName = event.target.files[0].name.toLowerCase();
-      var fileExt = fileName.substr(fileName.lastIndexOf(".") + 1);
+      var fileExt = fileName.substr(fileName.lastIndexOf('.') + 1);
 
       if (
-        (headerType === "IMAGE" && (fileExt === "png" || fileExt === "jpeg")) ||
-        (headerType === "DOCUMENT" &&
-          (fileExt === "pdf" || fileExt === "xlsx" || fileExt === "docx")) ||
-        (headerType === "VIDEO" && (fileExt === "mp4" || fileExt === "3gp"))
+        (headerType === 'IMAGE' && (fileExt === 'png' || fileExt === 'jpeg')) ||
+        (headerType === 'DOCUMENT' &&
+          (fileExt === 'pdf' || fileExt === 'xlsx' || fileExt === 'docx')) ||
+        (headerType === 'VIDEO' && (fileExt === 'mp4' || fileExt === '3gp'))
       ) {
         if (event.target.files[0].size > 25000000) {
           Swal.fire(
-            "Failed to upload header file!",
-            "The file size must not exceed 25MB",
-            "error"
+            'Failed to upload header file!',
+            'The file size must not exceed 25MB',
+            'error',
           );
         } else {
           setHeaderFile(event.target.files[0]);
         }
       } else {
-        Swal.fire("Failed,", "File extension is not allowed", "error");
+        Swal.fire('Failed,', 'File extension is not allowed', 'error');
         setHeaderFile(null);
         if (fileInputRef.current) {
-          fileInputRef.current.value = "";
+          fileInputRef.current.value = '';
         }
       }
     }
@@ -262,12 +262,12 @@ const AddBroadcast = () => {
 
   useEffect(() => {
     const escapeRegExp = (string) => {
-      return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); // Escape special characters
+      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // Escape special characters
     };
 
     const result = targetList.filter((data) => {
-      const searchRegex = new RegExp(escapeRegExp(search), "i");
-      if (targetType === "Customer") {
+      const searchRegex = new RegExp(escapeRegExp(search), 'i');
+      if (targetType === 'Customer') {
         return (
           (!segment || data.segmentation === segment) &&
           (!hotelTarget || data.hotel === hotelTarget) &&
@@ -284,14 +284,14 @@ const AddBroadcast = () => {
   useEffect(() => {
     getHotel();
     getTemplate();
-    getTarget("Karyawan");
+    getTarget('Karyawan');
     getSegment();
   }, []);
 
   useEffect(() => {
     if (loading) {
       Swal.fire({
-        title: "Please wait..",
+        title: 'Please wait..',
         html: `Broadcast creation is currently in progress <br/>`,
         showCancelButton: false,
         allowOutsideClick: false,
@@ -321,7 +321,7 @@ const AddBroadcast = () => {
         });
     } catch (error) {
       console.log(error.response.data.message);
-      navigate("/404", { replace: true });
+      navigate('/404', { replace: true });
     }
   };
 
@@ -345,9 +345,9 @@ const AddBroadcast = () => {
   //create hotel
   const createHotel = useCallback(
     (inputValue) => {
-      window.open("/hotel/add", "_blank").focus();
+      window.open('/hotel/add', '_blank').focus();
     },
-    [hotelList]
+    [hotelList],
   );
 
   // Calculate pagination range
@@ -372,19 +372,19 @@ const AddBroadcast = () => {
     const isChecked = event.target.checked;
 
     if (isChecked) {
-      if (targetType === "Karyawan") {
+      if (targetType === 'Karyawan') {
         setTargetEmployee([...targetEmployee, id]);
-      } else if (targetType === "Customer") {
+      } else if (targetType === 'Customer') {
         setTargetCustomer([...targetCustomer, id]);
       }
     } else {
-      if (targetType === "Karyawan") {
+      if (targetType === 'Karyawan') {
         setTargetEmployee(
-          targetEmployee.filter((selectedId) => selectedId !== id)
+          targetEmployee.filter((selectedId) => selectedId !== id),
         );
-      } else if (targetType === "Customer") {
+      } else if (targetType === 'Customer') {
         setTargetCustomer(
-          targetCustomer.filter((selectedId) => selectedId !== id)
+          targetCustomer.filter((selectedId) => selectedId !== id),
         );
       }
     }
@@ -393,19 +393,20 @@ const AddBroadcast = () => {
   // Handle "Check All" checkbox change
   const handleCheckAllChange = (event) => {
     const isChecked = event.target.checked;
+    const allIds = filteredTarget.map((row) => row.uuid);
 
-    if (isChecked) {
-      const allIds = filteredTarget.map((row) => row.uuid);
-      if (targetType === "Customer") {
-        setTargetCustomer(allIds);
+    if (targetType === 'Customer') {
+      if (isChecked) {
+        setTargetCustomer((prev) => [...new Set([...prev, ...allIds])]);
       } else {
-        setTargetEmployee(allIds);
+        // remove only visible ones
+        setTargetCustomer((prev) => prev.filter((id) => !allIds.includes(id)));
       }
     } else {
-      if (targetType === "Customer") {
-        setTargetCustomer([]);
+      if (isChecked) {
+        setTargetEmployee((prev) => [...new Set([...prev, ...allIds])]);
       } else {
-        setTargetEmployee([]);
+        setTargetEmployee((prev) => prev.filter((id) => !allIds.includes(id)));
       }
     }
   };
@@ -415,46 +416,46 @@ const AddBroadcast = () => {
     const data = {
       uuid_template: template,
       send_at: sendAt,
-      ...(hotel !== "" ? { uuid_hotel: hotel } : {}),
-      ...(description !== "" ? { description: description } : {}),
+      ...(hotel !== '' ? { uuid_hotel: hotel } : {}),
+      ...(description !== '' ? { description: description } : {}),
       ...(messageParams.length > 0
         ? { message_parameters: messageParams }
         : {}),
-      ...(headerText !== "" ? { header_text: headerText } : {}),
+      ...(headerText !== '' ? { header_text: headerText } : {}),
       ...(targetEmployee.length > 0 ? { employee_list: targetEmployee } : {}),
       ...(targetCustomer.length > 0 ? { customer_list: targetCustomer } : {}),
     };
 
     const formData = new FormData();
-    formData.append("uuid_template", template);
-    formData.append("send_at", sendAt);
-    formData.append("file", headerFile);
+    formData.append('uuid_template', template);
+    formData.append('send_at', sendAt);
+    formData.append('file', headerFile);
 
-    if (hotel !== "") {
-      formData.append("uuid_hotel", hotel);
+    if (hotel !== '') {
+      formData.append('uuid_hotel', hotel);
     }
-    if (description !== "") {
-      formData.append("description", description);
+    if (description !== '') {
+      formData.append('description', description);
     }
 
     if (messageParams.length > 0) {
       messageParams.map((data, i) => {
-        formData.append("message_parameters[" + i + "]", data);
+        formData.append('message_parameters[' + i + ']', data);
       });
     }
 
-    if (headerText !== "") {
-      formData.append("header_text", headerText);
+    if (headerText !== '') {
+      formData.append('header_text', headerText);
     }
 
     if (targetEmployee.length > 0) {
       targetEmployee.map((data, i) => {
-        formData.append("employee_list[" + i + "]", data);
+        formData.append('employee_list[' + i + ']', data);
       });
     }
     if (targetCustomer.length > 0) {
       targetCustomer.map((data, i) => {
-        formData.append("customer_list[" + i + "]", data);
+        formData.append('customer_list[' + i + ']', data);
       });
     }
 
@@ -471,27 +472,27 @@ const AddBroadcast = () => {
       await axios
         .post(
           endpointAdd,
-          headerType && headerType !== "TEXT" && headerFile ? formData : data,
+          headerType && headerType !== 'TEXT' && headerFile ? formData : data,
           {
             headers: {
               Authorization: token,
             },
-          }
+          },
         )
         .then((response) => {
           setLoading(false);
           Swal.fire({
-            title: "Success!",
+            title: 'Success!',
             html: `Successfully scheduled a broadcast on <b class="text-uppercase">${moment(
-              sendAt
-            ).format("D MMMM YYYY HH:mm:ss")}</b>`,
-            icon: "success",
+              sendAt,
+            ).format('D MMMM YYYY HH:mm:ss')}</b>`,
+            icon: 'success',
           });
-          navigate("/whatsapp-broadcast/all");
+          navigate('/whatsapp-broadcast/all');
         })
         .catch((error) => {
           setLoading(false);
-          Swal.fire("Failed!", `${error.response.data.message}`, "error");
+          Swal.fire('Failed!', `${error.response.data.message}`, 'error');
         });
     } catch (error) {
       console.log(error.response.data.message);
@@ -499,11 +500,11 @@ const AddBroadcast = () => {
         error.response.data.status === 401 ||
         error.response.data.status === 403
       ) {
-        navigate("/404", { replace: true });
+        navigate('/404', { replace: true });
       } else if (error.response.data.status === 500) {
-        Swal.fire("Failed!", "Please complete the data", "error");
+        Swal.fire('Failed!', 'Please complete the data', 'error');
       } else if (error.response.data.status === 400) {
-        Swal.fire("Failed!", `${error.response.data.message}`, "error");
+        Swal.fire('Failed!', `${error.response.data.message}`, 'error');
       }
     }
   };
@@ -526,7 +527,7 @@ const AddBroadcast = () => {
         });
     } catch (error) {
       console.log(error.response.data.message);
-      navigate("/404", { replace: true });
+      navigate('/404', { replace: true });
     }
   };
 
@@ -541,10 +542,10 @@ const AddBroadcast = () => {
 
   const handleRowClick = (id) => {
     // Toggle the row selection when the row is clicked
-    if (targetType === "Karyawan") {
+    if (targetType === 'Karyawan') {
       if (targetEmployee.includes(id)) {
         setTargetEmployee(
-          targetEmployee.filter((selectedId) => selectedId !== id)
+          targetEmployee.filter((selectedId) => selectedId !== id),
         );
       } else {
         setTargetEmployee([...targetEmployee, id]);
@@ -552,7 +553,7 @@ const AddBroadcast = () => {
     } else {
       if (targetCustomer.includes(id)) {
         setTargetCustomer(
-          targetCustomer.filter((selectedId) => selectedId !== id)
+          targetCustomer.filter((selectedId) => selectedId !== id),
         );
       } else {
         setTargetCustomer([...targetCustomer, id]);
@@ -630,7 +631,7 @@ const AddBroadcast = () => {
               name="sendAt"
               className="form-control"
               id="send_at"
-              value={sendAt || ""}
+              value={sendAt || ''}
               onChange={handleDateChange}
               step={1}
               required
@@ -700,7 +701,7 @@ const AddBroadcast = () => {
             return (
               <div className="row mb-3" key={i}>
                 <label
-                  htmlFor={"inputVar" + i}
+                  htmlFor={'inputVar' + i}
                   className="col-xl-3 col-lg-4 col-md-5 col-sm-12 col-form-label"
                 >
                   Contents of Variable {i + 1} <i className="red">*</i>
@@ -708,9 +709,9 @@ const AddBroadcast = () => {
                 <div className="col-xl-8 col-lg-8 col-md-7 col-sm-12">
                   <input
                     type="text"
-                    id={"inputVar" + i}
+                    id={'inputVar' + i}
                     className="form-control"
-                    value={messageParams[i] || ""}
+                    value={messageParams[i] || ''}
                     onChange={(e) => updateExample(e, i)}
                     required
                   />
@@ -754,7 +755,7 @@ const AddBroadcast = () => {
               >
                 Header {headerType.toLowerCase()} <i className="red">*</i>
               </label>
-              {headerType === "TEXT" && (
+              {headerType === 'TEXT' && (
                 <div className="col-xl-8 col-lg-8 col-md-7 col-sm-12">
                   <input
                     type="text"
@@ -767,27 +768,27 @@ const AddBroadcast = () => {
                   <small>Example: {exampleHeader}</small>
                 </div>
               )}
-              {(headerType === "IMAGE" ||
-                headerType === "DOCUMENT" ||
-                headerType === "VIDEO") && (
-                  <div className="col-xl-8 col-lg-8 col-md-7 col-sm-12">
-                    <input
-                      type="file"
-                      id="headerFile"
-                      className="form-control input-file-custom"
-                      accept={
-                        headerType === "IMAGE"
-                          ? ".png, .jpg, .jpeg"
-                          : headerType === "DOCUMENT"
-                            ? ".pdf"
-                            : ".mp4"
-                      }
-                      onChange={(event) => loadFile(event, headerType)}
-                      required
-                      ref={fileInputRef}
-                    />
-                  </div>
-                )}
+              {(headerType === 'IMAGE' ||
+                headerType === 'DOCUMENT' ||
+                headerType === 'VIDEO') && (
+                <div className="col-xl-8 col-lg-8 col-md-7 col-sm-12">
+                  <input
+                    type="file"
+                    id="headerFile"
+                    className="form-control input-file-custom"
+                    accept={
+                      headerType === 'IMAGE'
+                        ? '.png, .jpg, .jpeg'
+                        : headerType === 'DOCUMENT'
+                          ? '.pdf'
+                          : '.mp4'
+                    }
+                    onChange={(event) => loadFile(event, headerType)}
+                    required
+                    ref={fileInputRef}
+                  />
+                </div>
+              )}
             </div>
           </>
         )}
@@ -807,7 +808,7 @@ const AddBroadcast = () => {
               <option value="Customer">Customer</option>
             </select>
           </div>
-          {targetType === "Customer" && (
+          {targetType === 'Customer' && (
             <>
               <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12">
                 <Select
@@ -836,13 +837,12 @@ const AddBroadcast = () => {
                 />
               </div>
             </>
-
           )}
           <div
             className={
-              targetType === "Customer"
-                ? "col-xl-4 col-lg-4 col-md-4 col-sm-12 pt-2"
-                : "col-xl-7 col-lg-8 col-md-8 col-sm-12"
+              targetType === 'Customer'
+                ? 'col-xl-4 col-lg-4 col-md-4 col-sm-12 pt-2'
+                : 'col-xl-7 col-lg-8 col-md-8 col-sm-12'
             }
           >
             <input
@@ -857,10 +857,10 @@ const AddBroadcast = () => {
           </div>
         </div>
         <div className="datatable col-xl-11 col-12 p-0">
-          Employee target :{" "}
+          Employee target :{' '}
           {targetEmployee.length > 0 ? targetEmployee.length : 0}
           <br />
-          Customer Target :{" "}
+          Customer Target :{' '}
           {targetCustomer.length > 0 ? targetCustomer.length : 0}
           <div className="table table-responsive mb-0 mt-3">
             <table className="table table-hover table-sm custom-table">
@@ -871,13 +871,13 @@ const AddBroadcast = () => {
                       type="checkbox"
                       onChange={handleCheckAllChange}
                       checked={
-                        (search !== "" || segment) && currentData.length > 0
+                        (search !== '' || segment) && currentData.length > 0
                           ? filteredTarget.every((row) =>
-                            targetType === "Customer"
-                              ? targetCustomer.includes(row.uuid)
-                              : targetEmployee.includes(row.uuid)
-                          )
-                          : targetType === "Customer"
+                              targetType === 'Customer'
+                                ? targetCustomer.includes(row.uuid)
+                                : targetEmployee.includes(row.uuid),
+                            )
+                          : targetType === 'Customer'
                             ? targetCustomer.length === targetList.length
                             : targetEmployee.length === targetList.length
                       }
@@ -885,14 +885,14 @@ const AddBroadcast = () => {
                     />
                   </th>
                   <th scope="col">Name</th>
-                  {targetType === "Karyawan" && (
+                  {targetType === 'Karyawan' && (
                     <>
                       <th scope="col">Hotel</th>
                       <th scope="col">Department</th>
                       <th scope="col">Phone Number</th>
                     </>
                   )}
-                  {targetType === "Customer" && (
+                  {targetType === 'Customer' && (
                     <>
                       <th scope="col">Hotel</th>
                       <th scope="col">Segmentation</th>
@@ -906,13 +906,13 @@ const AddBroadcast = () => {
                   <tr
                     key={row.uuid}
                     className={
-                      targetType === "Customer"
+                      targetType === 'Customer'
                         ? targetCustomer.includes(row.uuid)
-                          ? "selected"
-                          : ""
+                          ? 'selected'
+                          : ''
                         : targetEmployee.includes(row.uuid)
-                          ? "selected"
-                          : ""
+                          ? 'selected'
+                          : ''
                     }
                     onClick={() => handleRowClick(row.uuid)}
                   >
@@ -920,7 +920,7 @@ const AddBroadcast = () => {
                       <input
                         type="checkbox"
                         checked={
-                          targetType === "Customer"
+                          targetType === 'Customer'
                             ? targetCustomer.includes(row.uuid)
                             : targetEmployee.includes(row.uuid)
                         }
@@ -930,14 +930,14 @@ const AddBroadcast = () => {
                       />
                     </td>
                     <td>{row.name}</td>
-                    {targetType === "Karyawan" && (
+                    {targetType === 'Karyawan' && (
                       <>
                         <td>{row.hotel}</td>
                         <td>{row.department}</td>
                         <td>{row.phone_number}</td>
                       </>
                     )}
-                    {targetType === "Customer" && (
+                    {targetType === 'Customer' && (
                       <>
                         <td>{row.hotel}</td>
                         <td>{row.segmentation}</td>
@@ -951,8 +951,8 @@ const AddBroadcast = () => {
           </div>
           <div className="d-flex justify-content-between pagination-table">
             <div>
-              Showing {firstIndex + 1} to{" "}
-              {Math.min(lastIndex, filteredTarget.length)} of{" "}
+              Showing {firstIndex + 1} to{' '}
+              {Math.min(lastIndex, filteredTarget.length)} of{' '}
               {filteredTarget.length} entries
             </div>
             <div>
@@ -986,7 +986,9 @@ const AddBroadcast = () => {
             >
               &lt;
             </button>
-            <button type="button" className="page-link active">{currentPage}</button>
+            <button type="button" className="page-link active">
+              {currentPage}
+            </button>
             <button
               type="button"
               className="page-link"
@@ -1021,7 +1023,7 @@ const AddBroadcast = () => {
           <div className="col-xl-11 col-lg-12 col-md-12 col-sm-12 text-right px-0">
             <button
               className="btn btn-primary btn-grey mr-2"
-              onClick={() => navigate("/whatsapp-broadcast/all")}
+              onClick={() => navigate('/whatsapp-broadcast/all')}
               type="button"
             >
               <i className="fa fa-arrow-left mr-2"></i>
@@ -1032,9 +1034,9 @@ const AddBroadcast = () => {
               type="submit"
               disabled={
                 invalidDate ||
-                  targetEmployee.length + targetCustomer.length === 0
-                  ? "disabled"
-                  : ""
+                targetEmployee.length + targetCustomer.length === 0
+                  ? 'disabled'
+                  : ''
               }
             >
               <i className="fa fa-plus-square mr-2"></i>

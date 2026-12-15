@@ -1,42 +1,42 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
-import Swal from "sweetalert2";
-import CreatableSelect from "react-select/creatable";
-import Select from "react-select";
-import moment from "moment";
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import axios from 'axios';
+import Swal from 'sweetalert2';
+import CreatableSelect from 'react-select/creatable';
+import Select from 'react-select';
+import moment from 'moment';
 
 const EditBroadcast = () => {
   const navigate = useNavigate();
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem('token');
   const params = useParams();
   const broadcastId = params.id;
 
   const [varNum, setVarNum] = useState(0);
   const [exampleMessage, setExampleMessage] = useState([]);
-  const [exampleHeader, setExampleHeader] = useState("");
-  const [headerType, setHeaderType] = useState("");
+  const [exampleHeader, setExampleHeader] = useState('');
+  const [headerType, setHeaderType] = useState('');
 
   const [hotelList, setHotelList] = useState([]);
   const [templateList, setTemplateList] = useState([]);
   const [invalidDate, setInvalidDate] = useState(false);
   const [targetList, setTargetList] = useState([]);
   const [filteredTarget, setFilteredTarget] = useState([]);
-  const [search, setSearch] = useState("");
-  const [targetType, setTargetType] = useState("Karyawan");
+  const [search, setSearch] = useState('');
+  const [targetType, setTargetType] = useState('Karyawan');
 
   const pageSizeOptions = [10, 20, 30, 40, 50];
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(pageSizeOptions[0]);
 
-  const [template, setTemplate] = useState("");
+  const [template, setTemplate] = useState('');
   const [sendAt, setSendAt] = useState(null);
   const [messageParams, setMessageParams] = useState([]);
-  const [headerText, setHeaderText] = useState("");
+  const [headerText, setHeaderText] = useState('');
   const [headerFile, setHeaderFile] = useState(null);
   const [hotel, setHotel] = useState(null);
   const [hotelTarget, setHotelTarget] = useState(null);
-  const [description, setDescription] = useState("");
+  const [description, setDescription] = useState('');
   const [targetEmployee, setTargetEmployee] = useState([]);
   const [targetCustomer, setTargetCustomer] = useState([]);
 
@@ -44,7 +44,7 @@ const EditBroadcast = () => {
   const fileInputRef = useRef(null);
   const [loading, setLoading] = useState(false);
 
-  const [selectedDateTime, setSelectedDateTime] = useState("");
+  const [selectedDateTime, setSelectedDateTime] = useState('');
 
   const [segmentList, setSegmentList] = useState([]);
   const [segment, setSegment] = useState(null);
@@ -77,7 +77,7 @@ const EditBroadcast = () => {
     const newSelectedDateTime = new Date(e.target.value);
     setSelectedDateTime(newSelectedDateTime);
     const formattedDate = moment(newSelectedDateTime).format(
-      "YYYY-MM-DD HH:mm:ss"
+      'YYYY-MM-DD HH:mm:ss',
     );
     setSendAt(formattedDate);
   };
@@ -87,20 +87,20 @@ const EditBroadcast = () => {
     setTargetList([]);
     setTargetType(e.target.value);
     getTarget(e.target.value);
-    setSearch("");
+    setSearch('');
     setSegment(null);
   };
 
   const getTarget = async (target) => {
     try {
       await axios
-        .get(target === "Customer" ? endpointCust : endpointEmployee, {
+        .get(target === 'Customer' ? endpointCust : endpointEmployee, {
           headers: {
             Authorization: token,
           },
           params: {
-            hasPhoneNumber: "true"
-          }
+            hasPhoneNumber: 'true',
+          },
         })
         .then((response) => {
           const data = response.data.content.map(function (data) {
@@ -110,7 +110,7 @@ const EditBroadcast = () => {
               phone_number: data.phone_number,
             };
 
-            if (target === "Karyawan") {
+            if (target === 'Karyawan') {
               obj.hotel = data.hotel;
               obj.department = data.department;
             } else {
@@ -125,7 +125,7 @@ const EditBroadcast = () => {
         });
     } catch (error) {
       console.log(error.response.data.message);
-      navigate("/404", { replace: true });
+      navigate('/404', { replace: true });
     }
   };
 
@@ -142,13 +142,13 @@ const EditBroadcast = () => {
           const options = data.map(function (tmp) {
             return {
               value: tmp.uuid,
-              label: tmp.name.replace(/_/g, " "),
+              label: tmp.name.replace(/_/g, ' '),
               message:
-                typeof tmp.message === "object"
+                typeof tmp.message === 'object'
                   ? tmp.message
                   : JSON.parse(tmp.message),
               header:
-                typeof tmp.header === "object"
+                typeof tmp.header === 'object'
                   ? tmp.header
                   : JSON.parse(tmp.header),
             };
@@ -157,7 +157,7 @@ const EditBroadcast = () => {
         });
     } catch (error) {
       console.log(error.response.data.message);
-      navigate("/404", { replace: true });
+      navigate('/404', { replace: true });
     }
   };
 
@@ -171,15 +171,15 @@ const EditBroadcast = () => {
         })
         .then((response) => {
           let message;
-          if (typeof response.data.content.message === "string") {
+          if (typeof response.data.content.message === 'string') {
             message = JSON.parse(response.data.content.message);
           } else {
             message = response.data.content.message;
           }
           setVarNum(message.variable_num ? message.variable_num : 0);
-          setExampleMessage(message.example ? message.example : "");
+          setExampleMessage(message.example ? message.example : '');
           let header;
-          if (typeof response.data.content.header === "string") {
+          if (typeof response.data.content.header === 'string') {
             header = JSON.parse(response.data.content.header);
           } else {
             header = response.data.content.header;
@@ -188,13 +188,13 @@ const EditBroadcast = () => {
             setHeaderType(header.type);
             setExampleHeader(header.example);
           } else {
-            setHeaderType("");
-            setExampleHeader("");
+            setHeaderType('');
+            setExampleHeader('');
           }
         });
     } catch (error) {
       console.log(error.response.data.message);
-      navigate("/404", { replace: true });
+      navigate('/404', { replace: true });
     }
   };
 
@@ -207,28 +207,28 @@ const EditBroadcast = () => {
   const loadFile = async (event, headerType) => {
     if (event.target.files[0] != null) {
       const fileName = event.target.files[0].name.toLowerCase();
-      var fileExt = fileName.substr(fileName.lastIndexOf(".") + 1);
+      var fileExt = fileName.substr(fileName.lastIndexOf('.') + 1);
 
       if (
-        (headerType === "IMAGE" && (fileExt === "png" || fileExt === "jpeg")) ||
-        (headerType === "DOCUMENT" &&
-          (fileExt === "pdf" || fileExt === "xlsx" || fileExt === "docx")) ||
-        (headerType === "VIDEO" && (fileExt === "mp4" || fileExt === "3gp"))
+        (headerType === 'IMAGE' && (fileExt === 'png' || fileExt === 'jpeg')) ||
+        (headerType === 'DOCUMENT' &&
+          (fileExt === 'pdf' || fileExt === 'xlsx' || fileExt === 'docx')) ||
+        (headerType === 'VIDEO' && (fileExt === 'mp4' || fileExt === '3gp'))
       ) {
         if (event.target.files[0].size > 25000000) {
           Swal.fire(
-            "Failed to Upload Header File!",
-            "File size must not exceed 25MB",
-            "error"
+            'Failed to Upload Header File!',
+            'File size must not exceed 25MB',
+            'error',
           );
         } else {
           setHeaderFile(event.target.files[0]);
         }
       } else {
-        Swal.fire("Failed,", "File extension not allowed", "error");
+        Swal.fire('Failed,', 'File extension not allowed', 'error');
         setHeaderFile(null);
         if (fileInputRef.current) {
-          fileInputRef.current.value = "";
+          fileInputRef.current.value = '';
         }
       }
     }
@@ -236,12 +236,12 @@ const EditBroadcast = () => {
 
   useEffect(() => {
     const escapeRegExp = (string) => {
-      return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); // Escape special characters
+      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // Escape special characters
     };
 
     const result = targetList.filter((data) => {
-      const searchRegex = new RegExp(escapeRegExp(search), "i");
-      if (targetType === "Customer") {
+      const searchRegex = new RegExp(escapeRegExp(search), 'i');
+      if (targetType === 'Customer') {
         return (
           (!segment || data.segmentation === segment) &&
           (!hotelTarget || data.hotel === hotelTarget) &&
@@ -258,7 +258,7 @@ const EditBroadcast = () => {
   useEffect(() => {
     getHotel();
     getTemplateList();
-    getTarget("Karyawan");
+    getTarget('Karyawan');
     if (broadcastId) {
       getBroadcast();
     }
@@ -268,7 +268,7 @@ const EditBroadcast = () => {
   useEffect(() => {
     if (loading) {
       Swal.fire({
-        title: "Please wait..",
+        title: 'Please wait..',
         html: `Broadcast creation is currently in progress<br/>`,
         showCancelButton: false,
         allowOutsideClick: false,
@@ -298,7 +298,7 @@ const EditBroadcast = () => {
         });
     } catch (error) {
       console.log(error.response.data.message);
-      navigate("/404", { replace: true });
+      navigate('/404', { replace: true });
     }
   };
 
@@ -322,9 +322,9 @@ const EditBroadcast = () => {
   //create hotel
   const createHotel = useCallback(
     (inputValue) => {
-      window.open("/hotel/add", "_blank").focus();
+      window.open('/hotel/add', '_blank').focus();
     },
-    [hotelList]
+    [hotelList],
   );
 
   //get segment list
@@ -345,7 +345,7 @@ const EditBroadcast = () => {
         });
     } catch (error) {
       console.log(error.response.data.message);
-      navigate("/404", { replace: true });
+      navigate('/404', { replace: true });
     }
   };
 
@@ -380,19 +380,19 @@ const EditBroadcast = () => {
     const isChecked = event.target.checked;
 
     if (isChecked) {
-      if (targetType === "Karyawan") {
+      if (targetType === 'Karyawan') {
         setTargetEmployee([...targetEmployee, id]);
-      } else if (targetType === "Customer") {
+      } else if (targetType === 'Customer') {
         setTargetCustomer([...targetCustomer, id]);
       }
     } else {
-      if (targetType === "Karyawan") {
+      if (targetType === 'Karyawan') {
         setTargetEmployee(
-          targetEmployee.filter((selectedId) => selectedId !== id)
+          targetEmployee.filter((selectedId) => selectedId !== id),
         );
-      } else if (targetType === "Customer") {
+      } else if (targetType === 'Customer') {
         setTargetCustomer(
-          targetCustomer.filter((selectedId) => selectedId !== id)
+          targetCustomer.filter((selectedId) => selectedId !== id),
         );
       }
     }
@@ -401,19 +401,20 @@ const EditBroadcast = () => {
   // Handle "Check All" checkbox change
   const handleCheckAllChange = (event) => {
     const isChecked = event.target.checked;
+    const allIds = filteredTarget.map((row) => row.uuid);
 
-    if (isChecked) {
-      const allIds = filteredTarget.map((row) => row.uuid);
-      if (targetType === "Customer") {
-        setTargetCustomer(allIds);
+    if (targetType === 'Customer') {
+      if (isChecked) {
+        setTargetCustomer((prev) => [...new Set([...prev, ...allIds])]);
       } else {
-        setTargetEmployee(allIds);
+        // remove only visible ones
+        setTargetCustomer((prev) => prev.filter((id) => !allIds.includes(id)));
       }
     } else {
-      if (targetType === "Customer") {
-        setTargetCustomer([]);
+      if (isChecked) {
+        setTargetEmployee((prev) => [...new Set([...prev, ...allIds])]);
       } else {
-        setTargetEmployee([]);
+        setTargetEmployee((prev) => prev.filter((id) => !allIds.includes(id)));
       }
     }
   };
@@ -428,9 +429,9 @@ const EditBroadcast = () => {
         })
         .then((response) => {
           let message_parameters;
-          if (typeof response.data.content.message_parameters === "string") {
+          if (typeof response.data.content.message_parameters === 'string') {
             message_parameters = JSON.parse(
-              response.data.content.message_parameters
+              response.data.content.message_parameters,
             );
           } else {
             message_parameters = response.data.content.message_parameters;
@@ -438,51 +439,51 @@ const EditBroadcast = () => {
           getTemplateDetail(response.data.content.uuid_template);
           setTemplate(response.data.content.uuid_template);
           setSendAt(
-            moment(response.data.content.send_at).format("YYYY-MM-DD HH:mm:ss")
+            moment(response.data.content.send_at).format('YYYY-MM-DD HH:mm:ss'),
           );
           if (message_parameters) {
             setMessageParams(
-              message_parameters.length > 0 ? message_parameters : []
+              message_parameters.length > 0 ? message_parameters : [],
             );
           }
           setHeaderText(
             response.data.content.header_text
               ? response.data.content.header_text
-              : ""
+              : '',
           );
           setHeaderFile(
             response.data.content.header_file
               ? response.data.content.header_file
-              : ""
+              : '',
           );
           setHotel(
             response.data.content.uuid_hotel
               ? response.data.content.uuid_hotel
-              : ""
+              : '',
           );
           setDescription(
             response.data.content.description
               ? response.data.content.description
-              : ""
+              : '',
           );
           setTargetEmployee(
             response.data.content.employee_list
               ? response.data.content.employee_list.map(function (data) {
-                return data.uuid_employee;
-              })
-              : []
+                  return data.uuid_employee;
+                })
+              : [],
           );
           setTargetCustomer(
             response.data.content.customer_list
               ? response.data.content.customer_list.map(function (data) {
-                return data.uuid_customer;
-              })
-              : []
+                  return data.uuid_customer;
+                })
+              : [],
           );
         });
     } catch (error) {
       console.log(error.response.data.message);
-      navigate("/404", { replace: true });
+      navigate('/404', { replace: true });
     }
   };
 
@@ -491,12 +492,12 @@ const EditBroadcast = () => {
     const data = {
       uuid_template: template,
       send_at: sendAt,
-      ...(hotel !== "" ? { uuid_hotel: hotel } : {}),
-      ...(description !== "" ? { deskripsi: description } : {}),
+      ...(hotel !== '' ? { uuid_hotel: hotel } : {}),
+      ...(description !== '' ? { deskripsi: description } : {}),
       ...(messageParams.length > 0
         ? { message_parameters: messageParams }
         : {}),
-      ...(headerText !== "" ? { header_text: headerText } : {}),
+      ...(headerText !== '' ? { header_text: headerText } : {}),
       ...(targetEmployee.length > 0
         ? { employee_list: targetEmployee }
         : { employee_list: [] }),
@@ -506,36 +507,36 @@ const EditBroadcast = () => {
     };
 
     const formData = new FormData();
-    formData.append("uuid_template", template);
-    formData.append("send_at", sendAt);
-    formData.append("file", headerFile);
+    formData.append('uuid_template', template);
+    formData.append('send_at', sendAt);
+    formData.append('file', headerFile);
 
-    if (hotel !== "") {
-      formData.append("uuid_hotel", hotel);
+    if (hotel !== '') {
+      formData.append('uuid_hotel', hotel);
     }
-    if (description !== "") {
-      formData.append("description", description);
+    if (description !== '') {
+      formData.append('description', description);
     }
 
     if (messageParams.length > 0) {
       messageParams.map((data, i) => {
-        formData.append("message_parameters[" + i + "]", data);
+        formData.append('message_parameters[' + i + ']', data);
       });
     }
 
-    if (headerText !== "") {
-      formData.append("header_text", headerText);
+    if (headerText !== '') {
+      formData.append('header_text', headerText);
     }
 
     if (targetEmployee.length > 0) {
       targetEmployee.map((data, i) => {
-        formData.append("employee_list[" + i + "]", data);
+        formData.append('employee_list[' + i + ']', data);
       });
     }
 
     if (targetCustomer.length > 0) {
       targetCustomer.map((data, i) => {
-        formData.append("customer_list[" + i + "]", data);
+        formData.append('customer_list[' + i + ']', data);
       });
     }
 
@@ -558,17 +559,17 @@ const EditBroadcast = () => {
         .then((response) => {
           setLoading(false);
           Swal.fire({
-            title: "Success!",
+            title: 'Success!',
             html: `Successfully edited a broadcast that will be scheduled on <b class="text-uppercase">${moment(
-              sendAt
-            ).format("D MMMM YYYY HH:mm:ss")}</b>`,
-            icon: "success",
+              sendAt,
+            ).format('D MMMM YYYY HH:mm:ss')}</b>`,
+            icon: 'success',
           });
-          navigate("/whatsapp-broadcast/waiting-approval");
+          navigate('/whatsapp-broadcast/waiting-approval');
         })
         .catch((error) => {
           setLoading(false);
-          Swal.fire("Failed!", `${error.response.data.message}`, "error");
+          Swal.fire('Failed!', `${error.response.data.message}`, 'error');
         });
     } catch (error) {
       console.log(error.response.data.message);
@@ -576,11 +577,11 @@ const EditBroadcast = () => {
         error.response.data.status === 401 ||
         error.response.data.status === 403
       ) {
-        navigate("/404", { replace: true });
+        navigate('/404', { replace: true });
       } else if (error.response.data.status === 500) {
-        Swal.fire("Failed!", "Please complete the data", "error");
+        Swal.fire('Failed!', 'Please complete the data', 'error');
       } else if (error.response.data.status === 400) {
-        Swal.fire("Failed!", `${error.response.data.message}`, "error");
+        Swal.fire('Failed!', `${error.response.data.message}`, 'error');
       }
     }
   };
@@ -595,10 +596,10 @@ const EditBroadcast = () => {
 
   const handleRowClick = (id) => {
     // Toggle the row selection when the row is clicked
-    if (targetType === "Karyawan") {
+    if (targetType === 'Karyawan') {
       if (targetEmployee.includes(id)) {
         setTargetEmployee(
-          targetEmployee.filter((selectedId) => selectedId !== id)
+          targetEmployee.filter((selectedId) => selectedId !== id),
         );
       } else {
         setTargetEmployee([...targetEmployee, id]);
@@ -606,7 +607,7 @@ const EditBroadcast = () => {
     } else {
       if (targetCustomer.includes(id)) {
         setTargetCustomer(
-          targetCustomer.filter((selectedId) => selectedId !== id)
+          targetCustomer.filter((selectedId) => selectedId !== id),
         );
       } else {
         setTargetCustomer([...targetCustomer, id]);
@@ -662,7 +663,7 @@ const EditBroadcast = () => {
               name="sendAt"
               className="form-control"
               id="send_at"
-              value={sendAt || ""}
+              value={sendAt || ''}
               onChange={handleDateChange}
               step={1}
               required
@@ -732,7 +733,7 @@ const EditBroadcast = () => {
             return (
               <div className="row mb-3" key={i}>
                 <label
-                  htmlFor={"inputVar" + i}
+                  htmlFor={'inputVar' + i}
                   className="col-xl-3 col-lg-4 col-md-5 col-sm-12 col-form-label"
                 >
                   Contents of Variable {i + 1} <i className="red">*</i>
@@ -740,9 +741,9 @@ const EditBroadcast = () => {
                 <div className="col-xl-8 col-lg-8 col-md-7 col-sm-12">
                   <input
                     type="text"
-                    id={"inputVar" + i}
+                    id={'inputVar' + i}
                     className="form-control"
-                    value={messageParams[i] || ""}
+                    value={messageParams[i] || ''}
                     onChange={(e) => updateExample(e, i)}
                     required
                   />
@@ -764,7 +765,7 @@ const EditBroadcast = () => {
               >
                 Header {headerType.toLowerCase()} <i className="red">*</i>
               </label>
-              {headerType === "TEXT" && (
+              {headerType === 'TEXT' && (
                 <div className="col-xl-8 col-lg-8 col-md-7 col-sm-12">
                   <input
                     type="text"
@@ -777,51 +778,51 @@ const EditBroadcast = () => {
                   <small>Example: {exampleHeader}</small>
                 </div>
               )}
-              {(headerType === "IMAGE" ||
-                headerType === "DOCUMENT" ||
-                headerType === "VIDEO") && (
-                  <div className="col-xl-8 col-lg-8 col-md-7 col-sm-12">
-                    <a
-                      href={`${process.env.REACT_APP_BASE_URL}/` + headerFile}
-                      target="_blank"
+              {(headerType === 'IMAGE' ||
+                headerType === 'DOCUMENT' ||
+                headerType === 'VIDEO') && (
+                <div className="col-xl-8 col-lg-8 col-md-7 col-sm-12">
+                  <a
+                    href={`${process.env.REACT_APP_BASE_URL}/` + headerFile}
+                    target="_blank"
+                  >
+                    File Preview
+                  </a>
+                  <br />
+                  <div className="custom-switch mt-2">
+                    <input
+                      type="checkbox"
+                      className="custom-control-input"
+                      id="customSwitch"
+                      value={inputNewHeader}
+                      onChange={changeHeader}
+                    />
+                    <label
+                      className="custom-control-label"
+                      htmlFor="customSwitch"
                     >
-                      File Preview
-                    </a>
-                    <br />
-                    <div className="custom-switch mt-2">
-                      <input
-                        type="checkbox"
-                        className="custom-control-input"
-                        id="customSwitch"
-                        value={inputNewHeader}
-                        onChange={changeHeader}
-                      />
-                      <label
-                        className="custom-control-label"
-                        htmlFor="customSwitch"
-                      >
-                        <small>Change Header File</small>
-                      </label>
-                    </div>
-                    {inputNewHeader && (
-                      <input
-                        type="file"
-                        id="headerFile"
-                        className="form-control input-file-custom mt-2"
-                        accept={
-                          headerType === "IMAGE"
-                            ? ".png, .jpg, .jpeg"
-                            : headerType === "DOCUMENT"
-                              ? ".pdf"
-                              : ".mp4"
-                        }
-                        onChange={(event) => loadFile(event, headerType)}
-                        ref={fileInputRef}
-                        required
-                      />
-                    )}
+                      <small>Change Header File</small>
+                    </label>
                   </div>
-                )}
+                  {inputNewHeader && (
+                    <input
+                      type="file"
+                      id="headerFile"
+                      className="form-control input-file-custom mt-2"
+                      accept={
+                        headerType === 'IMAGE'
+                          ? '.png, .jpg, .jpeg'
+                          : headerType === 'DOCUMENT'
+                            ? '.pdf'
+                            : '.mp4'
+                      }
+                      onChange={(event) => loadFile(event, headerType)}
+                      ref={fileInputRef}
+                      required
+                    />
+                  )}
+                </div>
+              )}
             </div>
           </>
         )}
@@ -841,7 +842,7 @@ const EditBroadcast = () => {
               <option value="Customer">Customer</option>
             </select>
           </div>
-          {targetType === "Customer" && (
+          {targetType === 'Customer' && (
             <>
               <div className="col-xl-4 col-lg-4 col-md-4 col-sm-12">
                 <Select
@@ -873,9 +874,9 @@ const EditBroadcast = () => {
           )}
           <div
             className={
-              targetType === "Customer"
-                ? "col-xl-4 col-lg-4 col-md-4 col-sm-12 pt-2"
-                : "col-xl-7 col-lg-8 col-md-8 col-sm-12"
+              targetType === 'Customer'
+                ? 'col-xl-4 col-lg-4 col-md-4 col-sm-12 pt-2'
+                : 'col-xl-7 col-lg-8 col-md-8 col-sm-12'
             }
           >
             <input
@@ -890,10 +891,10 @@ const EditBroadcast = () => {
           </div>
         </div>
         <div className="datatable col-xl-11 col-12 p-0">
-          Employee Target :{" "}
+          Employee Target :{' '}
           {targetEmployee.length > 0 ? targetEmployee.length : 0}
           <br />
-          Customer Target :{" "}
+          Customer Target :{' '}
           {targetCustomer.length > 0 ? targetCustomer.length : 0}
           <div className="table table-responsive mb-0 mt-3">
             <table className="table table-hover table-sm custom-table">
@@ -904,13 +905,13 @@ const EditBroadcast = () => {
                       type="checkbox"
                       onChange={handleCheckAllChange}
                       checked={
-                        (search !== "" || segment) && currentData.length > 0
+                        (search !== '' || segment) && currentData.length > 0
                           ? filteredTarget.every((row) =>
-                            targetType === "Customer"
-                              ? targetCustomer.includes(row.uuid)
-                              : targetEmployee.includes(row.uuid)
-                          )
-                          : targetType === "Customer"
+                              targetType === 'Customer'
+                                ? targetCustomer.includes(row.uuid)
+                                : targetEmployee.includes(row.uuid),
+                            )
+                          : targetType === 'Customer'
                             ? targetCustomer.length === targetList.length
                             : targetEmployee.length === targetList.length
                       }
@@ -918,14 +919,14 @@ const EditBroadcast = () => {
                     />
                   </th>
                   <th scope="col">Name</th>
-                  {targetType === "Karyawan" && (
+                  {targetType === 'Karyawan' && (
                     <>
                       <th scope="col">Hotel</th>
                       <th scope="col">Department</th>
                       <th scope="col">Phone Number</th>
                     </>
                   )}
-                  {targetType === "Customer" && (
+                  {targetType === 'Customer' && (
                     <>
                       <th scope="col">Hotel</th>
                       <th scope="col">Segmentation</th>
@@ -939,13 +940,13 @@ const EditBroadcast = () => {
                   <tr
                     key={row.uuid}
                     className={
-                      targetType === "Customer"
+                      targetType === 'Customer'
                         ? targetCustomer.includes(row.uuid)
-                          ? "selected"
-                          : ""
+                          ? 'selected'
+                          : ''
                         : targetEmployee.includes(row.uuid)
-                          ? "selected"
-                          : ""
+                          ? 'selected'
+                          : ''
                     }
                     onClick={() => handleRowClick(row.uuid)}
                   >
@@ -953,7 +954,7 @@ const EditBroadcast = () => {
                       <input
                         type="checkbox"
                         checked={
-                          targetType === "Customer"
+                          targetType === 'Customer'
                             ? targetCustomer.includes(row.uuid)
                             : targetEmployee.includes(row.uuid)
                         }
@@ -963,14 +964,14 @@ const EditBroadcast = () => {
                       />
                     </td>
                     <td>{row.name}</td>
-                    {targetType === "Karyawan" && (
+                    {targetType === 'Karyawan' && (
                       <>
                         <td>{row.hotel}</td>
                         <td>{row.department}</td>
                         <td>{row.phone_number}</td>
                       </>
                     )}
-                    {targetType === "Customer" && (
+                    {targetType === 'Customer' && (
                       <>
                         <td>{row.hotel}</td>
                         <td>{row.segmentation}</td>
@@ -984,8 +985,8 @@ const EditBroadcast = () => {
           </div>
           <div className="d-flex justify-content-between pagination-table">
             <div>
-              Showing {firstIndex + 1} to{" "}
-              {Math.min(lastIndex, filteredTarget.length)} of{" "}
+              Showing {firstIndex + 1} to{' '}
+              {Math.min(lastIndex, filteredTarget.length)} of{' '}
               {filteredTarget.length} entries
             </div>
             <div>
@@ -1065,9 +1066,9 @@ const EditBroadcast = () => {
               type="submit"
               disabled={
                 invalidDate ||
-                  targetEmployee.length + targetCustomer.length === 0
-                  ? "disabled"
-                  : ""
+                targetEmployee.length + targetCustomer.length === 0
+                  ? 'disabled'
+                  : ''
               }
             >
               <i className="fa fa-edit mr-2"></i>
